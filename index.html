@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Classic Snake</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="ui">
+    <canvas id="game"></canvas>
+
+    <!-- bottom status bar (now inside #ui so it matches canvas width) -->
+    <div class="status-bar" aria-hidden="false">
+      <div class="info">Score: <span id="score">0</span></div>
+      <div class="info">High Score: <span id="highScore">0</span></div>
+    </div>
+
+    <div class="hint">Arrows or WASD to move — Space to pause/resume — Press Space or Enter to restart after game over</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

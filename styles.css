@@ -1,0 +1,59 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+  color: #eee;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Keep UI centered and allow status-bar to be positioned separately */
+#ui {
+  text-align: center;
+  display: inline-block; /* shrink-wrap canvas while centered by body flex */
+  position: relative;
+}
+
+#game {
+  background: #000;
+  image-rendering: pixelated;
+  display: block;
+  margin: 10px auto;
+  border: 4px solid #222;
+}
+
+/* Hint under canvas */
+.info { margin-top: 8px; font-size: 14px; color: #bbb; }
+.hint { color: #888; font-size: 12px; margin-top: 6px; }
+
+/* Place status bar inside #ui so it matches the canvas width and sits above the hint */
+.status-bar {
+  /* keep size relative to #ui (which matches the canvas width) but inset from the canvas border */
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: calc(100% - 24px); /* subtract left+right canvas border (4px each) */
+  margin: 8px 8px 0;       /* same horizontal inset to avoid extending past border */
+  gap: 12px;
+  pointer-events: auto;
+  padding: 0 4px;          /* small padding so info boxes don't touch the border */
+}
+
+/* keep appearance for the text boxes */
+.status-bar .info {
+  color: #ddd;
+  font-size: 14px;
+  background: rgba(0,0,0,0.5);
+  padding: 6px 10px;
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.02) inset;
+}
+
+/* nudge hint a little lower so status-bar sits above it */
+.hint { color: #888; font-size: 12px; margin-top: 6px; }
+
+/* Remove previously fixed .status-bar rules if present */
